@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1020">
+    <meta name="description" content="A private, explainable phishing URL detection demo.">
+    <title>LinkLens — phishing URL detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="src/detector.js"></script>
+    <script defer src="src/app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="LinkLens home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 26 7v7.4c0 6.2-4.1 11.6-10 14.1-5.9-2.5-10-7.9-10-14.1V7l10-3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m11.5 15.8 3 3 6-6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>link<span class="brand-accent">lens</span></span>
+        </a>
+        <div class="privacy-pill"><span class="privacy-dot"></span> Continue to Chrome</div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR FIRST LINE OF DEFENSE</div>
+          <h1 id="page-title">Look closer.<br><span>Stay safer.</span></h1>
+          <p class="hero-copy">Check a suspicious link before you click. LinkLens looks for common phishing signals and explains what it finds.</p>
+
+          <form id="url-form" class="scan-form" novalidate>
+            <label class="sr-only" for="url-input">Website URL to check</label>
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Paste a link to check (e.g. example.com)" aria-describedby="input-help">
+            <button id="analyze-button" type="submit">
+              <span>Analyze link</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+          <p id="input-help" class="input-help"><span class="lock-icon" aria-hidden="true">⌑</span> Your link is analyzed on this device and is never sent to a server.</p>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <div class="try-examples">
+            <span>TRY AN EXAMPLE</span>
+            <button type="button" class="example-chip" data-example="https://www.wikipedia.org/">Looks familiar</button>
+            <button type="button" class="example-chip example-chip-alert" data-example="http://secure-account-verify.example.net/login?session=update">Needs a closer look</button>
+          </div>
+        </section>
+
+        <section id="result-section" class="result-section" aria-live="polite" aria-label="Analysis result" hidden>
+          <div class="result-card">
+            <div class="result-heading">
+              <div>
+                <p class="section-kicker">LINK ANALYSIS</p>
+                <h2 id="result-title">Analysis complete</h2>
+              </div>
+              <span id="risk-badge" class="risk-badge">—</span>
+            </div>
+            <div class="analyzed-url">
+              <span class="url-dot" aria-hidden="true"></span>
+              <span id="result-url"></span>
+            </div>
+            <div class="risk-meter" role="img" aria-label="Estimated risk score">
+              <div class="risk-meter-track"><div id="risk-meter-fill" class="risk-meter-fill"></div></div>
+              <div class="risk-meter-labels"><span>LOW RISK</span><span id="risk-score">0% estimated risk</span><span>HIGH RISK</span></div>
+            </div>
+            <div class="findings-heading">
+              <h3>What we noticed</h3>
+              <span id="finding-count" class="finding-count"></span>
+            </div>
+            <ul id="finding-list" class="finding-list"></ul>
+            <p class="result-disclaimer">This is an automated estimate, not a guarantee. When in doubt, don't open the link; visit the organization by typing its known address yourself.</p>
+          </div>
+        </section>
+
+        <section class="how-section" aria-labelledby="how-title">
+          <div class="section-title-row">
+            <div>
+              <p class="section-kicker">SIMPLE. TRANSPARENT. PRIVATE.</p>
+              <h2 id="how-title">A little more confidence<br>before every click.</h2>
+            </div>
+            <span class="section-decoration" aria-hidden="true">01 — 03</span>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">01</span>
+              <span class="step-icon step-icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h16M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h8m-8 3.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Paste a link</h3>
+              <p>No account, no uploads. Just the URL you want to check.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">02</span>
+              <span class="step-icon step-icon-violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v2m0 13v2m8.5-8.5h-2m-13 0h-2M18 6l-1.4 1.4M7.4 16.6 6 18m12 0-1.4-1.4M7.4 7.4 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 12 1 1 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Check the signals</h3>
+              <p>A lightweight model reviews URL patterns linked to suspicious links.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-number">03</span>
+              <span class="step-icon step-icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6v5.2c0 4.3-2.9 8-7 9.8-4.1-1.8-7-5.5-7-9.8V6l7-2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3>Make an informed call</h3>
+              <p>See the reasons behind the estimate, not just a mysterious score.</p>
+            </article>
+          </div>
+        </section>
+
+        <aside class="notice">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <p><strong>Demo model, not a security product.</strong> The included classifier is trained on illustrative examples for demonstration. It can miss real threats or flag safe links. Don't use it as your only protection.</p>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="#" aria-label="LinkLens home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 26 7v7.4c0 6.2-4.1 11.6-10 14.1-5.9-2.5-10-7.9-10-14.1V7l10-3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m11.5 15.8 3 3 6-6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>link<span class="brand-accent">lens</span></span></a>
+        <span>Built for safer clicks. Links stay on your device.</span>
+      </footer>
+    </div>
+  </body>
+</html>

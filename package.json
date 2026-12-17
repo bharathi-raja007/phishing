@@ -1,0 +1,10 @@
+{
+  "name": "linklens-phishing-detector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A privacy-first phishing URL detection demo with an explainable logistic regression model.",
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 4173"
+  }
+}
